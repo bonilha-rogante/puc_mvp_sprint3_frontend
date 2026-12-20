@@ -1,0 +1,54 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #f4f6f8;
+}
+
+header {
+    background: #1a73e8;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+main {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+}
+
+button {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#wineResult {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #0d47a1;
+}

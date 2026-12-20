@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <title>Admin - MVP 02</title>
+</head>
+<body>
+    <header>
+        <div id="title">
+            <h1>Painel Admin<sup>MVP 02</sup></h1>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+
+            <!-- Formulário -->
+            <div class="admin-form">
+                <h2 id="formTitle">Editar usuário</h2>
+                <input type="hidden" id="userId">
+
+                <div class="form-row">
+                    <input type="text" id="fName" placeholder="Nome">
+                    <input type="text" id="fLastname" placeholder="Sobrenome">
+                    <input type="email" id="fEmail" placeholder="E-mail">
+                </div>
+
+                <div class="form-row">
+                    <input type="text" id="fCep" placeholder="CEP" maxlength="9">
+                    <select id="fDepartment">
+                        <option value="">Setor</option>
+                        <option value="bar">Bar</option>
+                        <option value="cozinha">Cozinha</option>
+                        <option value="salao">Salão</option>
+                    </select>
+                </div>
+
+                <!-- Endereço (preenchido automaticamente pelo CEP) -->
+                <div class="form-row">
+                    <input type="text" id="fAddress" placeholder="Endereço" readonly>
+                    <input type="text" id="fNeighborhood" placeholder="Bairro" readonly>
+                    <input type="text" id="fCity" placeholder="Cidade" readonly>
+                    <input type="text" id="fState" placeholder="UF" maxlength="2" readonly>
+                </div>
+
+                <div class="form-actions">
+                    <button onclick="saveUser()" class="btn-primary">Salvar</button>
+                    <button onclick="clearForm()" class="btn-secondary">Limpar</button>
+                </div>
+            </div>
+
+            <!-- Tabela -->
+            <div class="admin-table-wrapper">
+                <div class="admin-header">
+                    <h2>Usuários cadastrados</h2>
+                    <button onclick="adminLogout()" class="btn-danger">Sair</button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Setor</th>
+                            <th>Cidade</th>
+                            <th>UF</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal de confirmação de exclusão -->
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3>Confirmar exclusão</h3>
+            <p id="deleteMessage">Tem certeza que deseja excluir este usuário?</p>
+
+            <div class="modal-actions">
+                <button onclick="closeDeleteModal()" class="btn-secondary">Cancelar</button>
+                <button onclick="confirmDelete()" class="btn-danger">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/admin.js"></script>
+</body>
+</html>
